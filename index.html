@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacob Dickerson — Internal Tools & Automation Engineer</title>
+<meta name="description" content="Portfolio of Jacob Dickerson: shipped automation tools — Chrome extensions, Python pipelines, and Lua addons.">
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --border: #262b36;
+    --text: #e6e9ef; --muted: #9aa3b2; --accent: #5aa9ff; --chip: #1f2530;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f7f8fa; --card: #ffffff; --border: #e3e6ec;
+            --text: #1c2230; --muted: #5b6472; --accent: #1d6fd6; --chip: #eef1f6; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
+  header h1 { font-size: 2rem; letter-spacing: -0.02em; }
+  header .role { color: var(--accent); font-weight: 600; margin-top: 2px; }
+  header p.blurb { color: var(--muted); margin-top: 14px; max-width: 640px; }
+  .links { margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .links a:hover { text-decoration: underline; }
+  h2 { margin: 44px 0 18px; font-size: 1.15rem; text-transform: uppercase;
+       letter-spacing: 0.08em; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border);
+          border-radius: 12px; padding: 22px; display: flex;
+          flex-direction: column; gap: 10px;
+          transition: transform .12s ease, border-color .12s ease; }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .card h3 { font-size: 1.12rem; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { background: var(--chip); border: 1px solid var(--border);
+         color: var(--muted); font-size: 0.75rem; padding: 3px 10px;
+         border-radius: 999px; }
+  .repo { font-size: 0.88rem; }
+  .repo a { color: var(--accent); text-decoration: none; }
+  .repo a:hover { text-decoration: underline; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Jacob Dickerson</h1>
+    <div class="role">Internal Tools &amp; Automation Engineer</div>
+    <p class="blurb">Self-taught developer who identifies operational bottlenecks
+    and ships working automation to eliminate them — a published Chrome extension,
+    Python tooling in daily production use, and data-sync pipelines that replaced
+    hours of manual work. Every project below was shipped independently, end to end.</p>
+    <div class="links">
+      <a href="https://github.com/XenBot411">GitHub</a>
+      <a href="mailto:j.c.dickerson99@gmail.com">Email</a>
+    </div>
+  </header>
+
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><a href="https://github.com/XenBot411/quickaccount">QuickAccount</a></h3>
+      <p>Published Chrome extension (Manifest V3) giving ERP users a one-click
+      shortcut bar for customer account numbers — native-setter paste into an
+      Angular front end, bulk INI/spreadsheet import, six themes. Adopted by
+      coworkers with zero training.</p>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome MV3</span><span class="tag">SheetJS</span></div>
+      <div class="repo"><a href="https://github.com/XenBot411/quickaccount">View source →</a></div>
+    </div>
+
+    <div class="card">
+      <h3><a href="https://github.com/XenBot411/claudecraftlogs">ClaudeCraftLogs</a></h3>
+      <p>Combat-log interpreter that compresses hundreds of MB of raw WoW logs
+      into a few KB of structured digest for LLM analysis — roster inference from
+      spell fingerprints, pull segmentation, death recaps. CLI + Qt GUI, packaged
+      as a one-file exe for non-technical users.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">Log parsing</span></div>
+      <div class="repo"><a href="https://github.com/XenBot411/claudecraftlogs">View source →</a></div>
+    </div>
+
+    <div class="card">
+      <h3><a href="https://github.com/XenBot411/discord-roster-bot">Discord Roster Bot</a></h3>
+      <p>Unattended pipeline syncing 100+ community member ranks from CSV roster
+      exports onto Discord roles — diacritic-aware name normalization,
+      protected-role safeguards, dry-run previews, deployed as a silent
+      scheduled background service.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">discord.py</span><span class="tag">Data pipeline</span></div>
+      <div class="repo"><a href="https://github.com/XenBot411/discord-roster-bot">View source →</a></div>
+    </div>
+
+    <div class="card">
+      <h3><a href="https://github.com/XenBot411/furyfcfs">FuryFCFS</a></h3>
+      <p>Real-time decision engine as a WoW addon: rotation conveyor driven by
+      measured rage income, rolling time-to-kill estimation with EMA smoothing,
+      hysteresis to prevent UI flicker — 1,200+ lines of dependency-free Lua.</p>
+      <div class="tags"><span class="tag">Lua</span><span class="tag">Real-time</span><span class="tag">Simulation</span></div>
+      <div class="repo"><a href="https://github.com/XenBot411/furyfcfs">View source →</a></div>
+    </div>
+  </div>
+
+  <footer>Charlotte, NC · Built by hand, no framework — view source.</footer>
+</div>
+</body>
+</html>
